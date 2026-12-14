@@ -1,0 +1,118 @@
+:root {
+  --card-bg: #f8f9fa;
+  --card-border: #c8ccd1;
+  --ink: #202122;
+  --muted: #54595d;
+  --sans: Arial, "Liberation Sans", Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 75% at 50% 46%, #ffffff 0%, #ffffff 18%, #f0f0f0 55%, #dcdcdc 100%);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- centered thumbnail ---------- */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 96px;
+}
+
+.thumbinner {
+  width: 300px;
+  max-width: 100%;
+  margin: -4vh 0 0;
+  padding: 5px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+body.is-ready .thumbinner { opacity: 1; }
+
+body.is-ready .thumbinner.is-loading { opacity: .38; }
+
+.thumbimage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--card-border);
+  background: #eaecf0;
+}
+
+.thumbcaption {
+  position: relative;
+  padding: 6px 3px 2px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.thumbcaption .text {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+
+/* Classic MediaWiki "enlarge" icon, floated at the top-right of the caption. */
+.magnify {
+  float: right;
+  margin: 3px 0 3px 5px;
+  line-height: 0;
+  display: block;
+}
+
+.magnify svg {
+  display: block;
+  width: 15px;
+  height: 11px;
+}
+
+.magnify:hover svg rect { stroke: #202122; }
+
+/* ---------- corner loading label ---------- */
+
+.status {
+  position: fixed;
+  left: 24px;
+  bottom: 20px;
+  margin: 0;
+  font-family: "Segoe UI", Calibri, "Segoe UI Variable", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.1;
+  color: #000000;
+  user-select: none;
+}
+
+@media (max-width: 480px) {
+  .stage { padding: 32px 20px 84px; }
+  .thumbinner { width: 280px; margin-top: -2vh; }
+  .status { font-size: 24px; left: 18px; bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumbinner { transition: none; }
+}

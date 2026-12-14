@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Please wait, loading</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage" id="stage" title="Clic o espacio para otra imagen">
+    <figure class="thumbinner" id="card">
+      <img class="thumbimage" id="photo" alt="" decoding="async">
+      <figcaption class="thumbcaption" aria-live="polite">
+        <a class="magnify" id="magnify" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer" title="Ver el archivo original">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 11" aria-hidden="true" focusable="false">
+            <rect x="4.5" y="0.5" width="10" height="7" fill="none" stroke="#54595d" stroke-width="1"/>
+            <rect x="0.5" y="3.5" width="10" height="7" fill="#f8f9fa" stroke="#54595d" stroke-width="1"/>
+          </svg>
+        </a>
+        <p class="text" id="desc">Please wait, loading</p>
+      </figcaption>
+    </figure>
+  </main>
+
+  <p class="status" id="status" role="status">Please wait, loading</p>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
